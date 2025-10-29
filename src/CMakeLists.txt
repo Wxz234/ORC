@@ -1,0 +1,7 @@
+file(GLOB_RECURSE ORC_SOURCE_FILES CONFIGURE_DEPENDS *.cpp)
+file(GLOB_RECURSE ORC_HEADER_FILES CONFIGURE_DEPENDS *.h)
+
+add_library(Orc STATIC ${ORC_SOURCE_FILES} ${ORC_HEADER_FILES})
+
+target_include_directories(Orc PUBLIC "${PROJECT_SOURCE_DIR}/include")
+target_include_directories(Orc PRIVATE "${PROJECT_SOURCE_DIR}/src")
